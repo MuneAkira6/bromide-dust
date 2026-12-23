@@ -6,14 +6,16 @@ covered with the pixels of the other scan. Nothing is generated.
 
 *Bromide* (ブロマイド) is the Japanese name for photo prints of idols and actors, which is what I scan.
 
-![First scan, second scan and the cleaned result](docs/before-after.jpg)
+![A print before and after, with every removed speck circled on the left](docs/hero.jpg)
 
-This is a simulation: a [CC0 photo by Min An](https://stocksnap.io/photo/cat-dark-8OXCIXKU0N) with 350 specks and
-fibres drawn on each scan. With one scan the tool removed 44 % of them, with two scans 93 %
-([docs/demo.py](docs/demo.py)).
+<sub>One of my prints, scanned twice at 600 dpi. Everything that was removed is circled on the left.</sub>
 
-Real prints are harder, because some dust sticks to the print and is on every scan. On three of my prints, the
-automatic pass fixed 56 spots, and going through the numbered crops described below turned up 73 more.
+![Six pairs of close-ups: fibres on hair, next to lettering, on skin and on fabric, and the same places clean](docs/details.jpg)
+
+<sub>Close-ups from the same print. The dark ones are brightened, the same on both sides.</sub>
+
+On this print the tool fixed 22 spots by itself. The numbered crops described below turned up 41 more: dust that sticks
+to the print is on every scan, so you have to say that it is dust.
 
 ## Usage
 
@@ -43,6 +45,10 @@ uv tool install git+https://github.com/MuneAkira6/bromide-dust
    This writes sheets of numbered crops to `scans/dedust/check/`: the cleaned scan first, then the same place on the
    other scans. **A** means that another scan does not have it, which is nearly always dust. **B** means that every
    scan has it: stuck dust, but also lettering, jewellery and moles.
+
+   ![Nine numbered crops, each showing the same place on two scans](docs/check.jpg)
+
+   Here 1, 2, 4 and 14 to 17 are dust; 12 and 13 are lettering.
 4. **Fix the numbers that are dust.**
 
    ```sh
@@ -103,4 +109,5 @@ For film, look at [film dust](https://github.com/magholmes/film-dust) (Photoshop
 
 ## Licence
 
-MIT. The face landmark template comes from InsightFace (code under MIT).
+MIT for the code. The face landmark template comes from InsightFace (code under MIT). The photo in the examples is
+© KADOKAWA CORPORATION / プロジェクトイキヅライブ!
